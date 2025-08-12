@@ -1,0 +1,19 @@
+{% extends 'index.html' %}
+{% block body %}
+<div>
+    <h1 style="color: {{ traffic_color }}">{{ statement }}</h1>
+
+    <h3>Temperature Histogram</h3>
+    <img src="data:image/png;base64,{{ hist_url }}" alt="Temperature Histogram">
+
+    <h3>Traffic Volume Trend</h3>
+    <img src="data:image/png;base64,{{ graph_url }}" alt="Traffic Volume Trend">
+
+    {% if avg_url %}
+        <h3>Average Traffic Volume Over Hours (Selected Day)</h3>
+        <img src="data:image/png;base64,{{ avg_url }}" alt="Hourly Average Traffic Volume">
+    {% else %}
+        <p>No hourly average data available for the selected date.</p>
+    {% endif %}
+</div>
+{% endblock %}
